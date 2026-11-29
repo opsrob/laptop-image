@@ -62,16 +62,18 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | tflint | GitHub release zip |
 | goat (Bluesky atproto CLI) | GitHub release, checksum checked |
 | OpenCode (terminal UI + desktop) | opencode.ai update API, SHA256 checked |
+| VueScan | hamrick.com RPM (unsigned, no checksum published) |
 | AWS CLI v2 | AWS installer zip |
 | aws-cdk, dnspython, virtualenv | npm / pip into `/usr` |
 
-**Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Calibre, digiKam, Gear Lever (AppImage manager). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
+**Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Calibre, digiKam, darktable, Gear Lever (AppImage manager). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
 
 **System configuration** (all under [`system_files/`](system_files/)):
 
 - Kernel args for the Framework (`nvme.noacpi=1`, `i915.enable_psr=0`, `module_blacklist=hid_sensor_hub`), in `usr/lib/bootc/kargs.d/`
 - Power defaults: the Performance profile is set on first boot by `laptop-image-power-defaults.service`; battery percentage is shown and the laptop never auto-suspends on AC (set through dconf)
 - A udev rule that keeps the dock's Realtek 2.5G USB NIC on the `r8152` driver
+- A udev rule giving the logged-in user USB access to the Epson FastFoto FF-680W scanner (for VueScan)
 - Daily user timers that pull CloudFront logs (`cloudfront-logs-pull@{opsrob,dontcall}.timer`). The scripts and credentials they use come from the dotfiles, not the image
 - A bind mount that makes `/opt/IDriveForLinux` writable for IDrive
 - Automatic staged updates, `podman.socket`, `crond`, and the Plymouth `details` theme

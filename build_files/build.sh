@@ -335,6 +335,33 @@ ENTE_URL=$(gh_latest_release ente/photos-desktop \
     | cut -d'"' -f4)
 dnf5 install -y --nogpgcheck --setopt=tsflags=noscripts "${ENTE_URL}"
 
+### VueScan - scanner software (drives the Epson FastFoto FF-680W, which
+### has no other Linux route to Epson's FastFoto features). Hamrick
+### publishes no repo, signature or checksum, so there is nothing to verify
+### the download against beyond TLS; the RPM is unsigned (--nogpgcheck).
+### The file name encodes the version (vuex6498.rpm is 9.8.60) and the
+### current one sits under files/ while older ones move to oldfiles/, so
+### take the files/ link from the alternate-versions page rather than
+### pinning a name (matched with its href=" so oldfiles/ links can't hit).
+### Its %post only refreshes the icon and desktop caches and ignores
+### failures (`||:`), so no noscripts is needed. The RPM's
+### 60-vuescan.rules sets MODE="0666" on every scanner VueScan knows
+### (~3600 USB IDs); it's removed in favour of a uaccess rule for just the
+### FF-680W (system_files/usr/lib/udev/rules.d/70-epson-ff680w.rules).
+### VueScan's in-app updater can't write to /usr; new versions arrive with
+### the daily image build.
+VUESCAN_RPM=$(curl -fsSL --retry 3 --retry-all-errors https://www.hamrick.com/alternate-versions.html \
+    | grep -oE 'href="files/vuex64[0-9]+\.rpm"' \
+    | head -1 \
+    | cut -d'"' -f2)
+if [[ -z "${VUESCAN_RPM}" ]]; then
+    echo "VueScan: no files/vuex64*.rpm link on hamrick.com/alternate-versions.html" >&2
+    exit 1
+fi
+curl -fsSL --retry 3 --retry-all-errors -o /tmp/vuescan.rpm "https://www.hamrick.com/${VUESCAN_RPM}"
+dnf5 install -y --nogpgcheck /tmp/vuescan.rpm
+rm /tmp/vuescan.rpm /usr/lib/udev/rules.d/60-vuescan.rules
+
 ### OpenCode - AI coding agent, both the terminal UI (`opencode`) and the
 ### Electron desktop app, at whatever version upstream's update API
 ### reports as latest (opencode.ai/update/api/latest/{cli,desktop}/opencode,
