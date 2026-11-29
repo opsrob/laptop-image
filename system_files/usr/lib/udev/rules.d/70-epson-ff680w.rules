@@ -1,0 +1,4 @@
+# Epson FastFoto FF-680W (04b8:016b): give the logged-in user access so
+# VueScan can drive it over USB. Replaces VueScan's own 60-vuescan.rules,
+# which build.sh deletes (it sets MODE="0666" on ~3600 scanners).
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="04b8", ATTRS{idProduct}=="016b", TAG+="uaccess"

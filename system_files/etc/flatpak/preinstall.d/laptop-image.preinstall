@@ -18,3 +18,9 @@ Branch=stable
 
 [Flatpak Preinstall it.mijorus.gearlever]
 Branch=stable
+
+[Flatpak Preinstall org.kde.digikam]
+Branch=stable
+
+[Flatpak Preinstall org.darktable.Darktable]
+Branch=stable
