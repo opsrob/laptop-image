@@ -77,6 +77,13 @@ rpm --import https://proton.me/download/bridge/bridge_pubkey.gpg
 # fuse: provides /usr/bin/fusermount, the setuid helper libfuse2 execs to do
 # the actual mount. fuse3 only ships fusermount3, so without this AppImages
 # die with "fuse: failed to exec fusermount".
+#
+# tesseract + tesseract-langpack-eng: OCR for the photo-scan pipeline
+# (~/code/picture_management), which reads printed date stamps locally
+# before sending only handwriting to a vision model. The English langpack
+# is listed explicitly so OCR works without relying on a weak dependency.
+# perl-Image-ExifTool: the same pipeline writes dates, captions and
+# keywords into the scans with exiftool, for digiKam to read.
 dnf5 install -y --skip-unavailable \
     fuse \
     fuse-libs \
@@ -89,6 +96,9 @@ dnf5 install -y --skip-unavailable \
     python3-pip \
     python3-psutil \
     python3-reportlab \
+    tesseract \
+    tesseract-langpack-eng \
+    perl-Image-ExifTool \
     code \
     gimp \
     1password \
