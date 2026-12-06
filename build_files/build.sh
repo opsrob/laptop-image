@@ -561,3 +561,11 @@ systemctl enable rpm-ostreed-automatic.timer
 
 systemctl enable podman.socket
 systemctl enable crond
+
+### Inbound SSH. openssh-server is in the Silverblue base but sshd is off by
+### default. Login policy (rob only, password allowed, no root) is in
+### system_files/etc/ssh/sshd_config.d/10-laptop-image.conf; mode 0600 to match
+### Fedora's own drop-ins. The FedoraWorkstation firewalld zone already
+### allows the ssh service, so no firewall change is needed.
+chmod 0600 /etc/ssh/sshd_config.d/10-laptop-image.conf
+systemctl enable sshd.service

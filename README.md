@@ -76,6 +76,7 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 - A udev rule giving the logged-in user USB access to the Epson FastFoto FF-680W scanner (for VueScan)
 - Daily user timers that pull CloudFront logs (`cloudfront-logs-pull@{opsrob,dontcall}.timer`). The scripts and credentials they use come from the dotfiles, not the image
 - A bind mount that makes `/opt/IDriveForLinux` writable for IDrive
+- Inbound SSH: `sshd` enabled, password login allowed for `rob` only, root login off (`etc/ssh/sshd_config.d/10-laptop-image.conf`). The default FedoraWorkstation firewall zone already allows SSH
 - Automatic staged updates, `podman.socket`, `crond`, and the Plymouth `details` theme
 
 ### Not in the image, by design
