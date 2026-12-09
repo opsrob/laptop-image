@@ -30,6 +30,9 @@ jobs:
   build_push:
     name: Build and push image
     runs-on: ubuntu-26.04
+    # Normal builds take 20-35 min, the slowest so far 63 min. Without this a
+    # hung build holds the runner for GitHub's 6-hour default.
+    timeout-minutes: 90
 
     permissions:
       contents: read
