@@ -1,0 +1,12 @@
+# Daily trigger for mbsync-proton.service. Persistent=true runs a missed sync
+# at the next login when the laptop was asleep or off at the scheduled time.
+[Unit]
+Description=Daily Proton Mail pull to ~/Mail/proton
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
