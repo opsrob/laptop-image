@@ -84,6 +84,8 @@ rpm --import https://proton.me/download/bridge/bridge_pubkey.gpg
 # is listed explicitly so OCR works without relying on a weak dependency.
 # perl-Image-ExifTool: the same pipeline writes dates, captions and
 # keywords into the scans with exiftool, for digiKam to read.
+# tmux: keeps SSH sessions (Claude Code from the tablet over the VPN) alive
+# through dropped connections, and splits one SSH connection into panes.
 dnf5 install -y --skip-unavailable \
     fuse \
     fuse-libs \
@@ -146,7 +148,8 @@ dnf5 install -y --skip-unavailable \
     unoconv \
     google-chrome-stable \
     chezmoi \
-    age
+    age \
+    tmux
 
 # proton-vpn-gnome-desktop pulls in proton-vpn-daemon, whose %posttrans
 # scriptlet tries to reach a live D-Bus system bus (only after already
