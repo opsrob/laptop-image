@@ -24,3 +24,6 @@ Branch=stable
 
 [Flatpak Preinstall org.darktable.Darktable]
 Branch=stable
+
+[Flatpak Preinstall org.remmina.Remmina]
+Branch=stable
