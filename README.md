@@ -66,7 +66,7 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | AWS CLI v2 | AWS installer zip |
 | aws-cdk, dnspython, virtualenv | npm / pip into `/usr` |
 
-**Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Calibre, digiKam, darktable, Gear Lever (AppImage manager). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
+**Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Calibre, digiKam, darktable, Remmina (remote desktop: VNC incl. macOS Screen Sharing, RDP), Gear Lever (AppImage manager). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
 
 **System configuration** (all under [`system_files/`](system_files/)):
 
