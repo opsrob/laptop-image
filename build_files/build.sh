@@ -455,6 +455,18 @@ tar -xzf /tmp/opencode-linux-x64.tar.gz -C /tmp opencode
 install -m 0755 /tmp/opencode /usr/bin/opencode
 rm /tmp/opencode /tmp/opencode-linux-x64.tar.gz
 
+# python3-proton-keyring-linux (pulled in by proton-vpn-gnome-desktop) hard-
+# requires gnome-keyring, but Fedora 45's Secret Service is oo7-daemon.
+# With both installed, gnome-keyring's D-Bus activation file and autostart
+# entries grab org.freedesktop.secrets before oo7-daemon starts; oo7-daemon
+# then fails ("name already taken"), the PAM-unlocked oo7 login keyring goes
+# unused, and gnome-keyring prompts "login keyring did not get unlocked" on
+# every login. Proton VPN only talks to org.freedesktop.secrets over D-Bus
+# (via python3-secretstorage), so oo7 serves it fine. Remove gnome-keyring
+# alone, without its dependents, after the last dnf5 transaction so no later
+# install sees the broken dependency and pulls it back in.
+rpm -e --nodeps gnome-keyring
+
 ### pip / npm installs
 
 # /usr/local isn't usable at build time on this image (almost certainly
