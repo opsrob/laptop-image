@@ -86,7 +86,7 @@ rpm --import https://proton.me/download/bridge/bridge_pubkey.gpg
 # keywords into the scans with exiftool, for digiKam to read.
 # tmux: keeps SSH sessions (Claude Code from the tablet over the VPN) alive
 # through dropped connections, and splits one SSH connection into panes.
-# isync: mbsync, for the daily Proton Mail pull to ~/Mail/proton (see
+# isync: mbsync, for the half-hourly Proton Mail pull to ~/Mail/proton (see
 # mbsync-proton.service below).
 dnf5 install -y --skip-unavailable \
     fuse \
@@ -567,7 +567,7 @@ sed -i 's/^repo_gpgcheck=.*/repo_gpgcheck=0/' /etc/yum.repos.d/opentofu.repo
 ### are tracked in the dotfiles repo and the keys are per-machine secrets.
 systemctl --global enable cloudfront-logs-pull@opsrob.timer cloudfront-logs-pull@dontcall.timer
 
-### Proton Mail local archive. Daily user timer that runs mbsync to pull mail
+### Proton Mail local archive. Half-hourly user timer that runs mbsync to pull mail
 ### from Proton Mail Bridge into ~/Mail/proton (one file per message), which
 ### IDrive then backs up. ~/.mbsyncrc and the Bridge password come from the
 ### dotfiles; the service is skipped when ~/.mbsyncrc doesn't exist.
