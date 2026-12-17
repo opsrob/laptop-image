@@ -75,7 +75,7 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 - A udev rule that keeps the dock's Realtek 2.5G USB NIC on the `r8152` driver
 - A udev rule giving the logged-in user USB access to the Epson FastFoto FF-680W scanner (for VueScan)
 - Daily user timers that pull CloudFront logs (`cloudfront-logs-pull@{opsrob,dontcall}.timer`). The scripts and credentials they use come from the dotfiles, not the image
-- A daily user timer (`mbsync-proton.timer`) that pulls Proton Mail from Proton Mail Bridge into `~/Mail/proton` with mbsync (`isync`), pull-only and never deleting, so IDrive backs up a local copy of the mail. `~/.mbsyncrc` and the Bridge password come from the dotfiles
+- A user timer (`mbsync-proton.timer`, every 30 minutes) that pulls Proton Mail from Proton Mail Bridge into `~/Mail/proton` with mbsync (`isync`), pull-only and never deleting, so IDrive backs up a local copy of the mail. `~/.mbsyncrc` and the Bridge password come from the dotfiles
 - A login user service (`laptop-image-gramps-keyring.service`) that lets Gramps Web Sync save its password: it copies the Python `keyring` packages (pinned in `build.sh`) into the Gramps Flatpak and grants it `org.freedesktop.secrets`. That permission covers every secret in the unlocked keyring
 - A bind mount that makes `/opt/IDriveForLinux` writable for IDrive
 - Inbound SSH: `sshd` enabled, password login allowed for `rob` only, root login off (`etc/ssh/sshd_config.d/10-laptop-image.conf`). The default FedoraWorkstation firewall zone already allows SSH

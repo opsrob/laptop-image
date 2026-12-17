@@ -1,11 +1,13 @@
-# Daily trigger for mbsync-proton.service. Persistent=true runs a missed sync
-# at the next login when the laptop was asleep or off at the scheduled time.
+# Half-hourly trigger for mbsync-proton.service, so ~/Mail/proton stays current
+# for local tools that read it (Hermes' email profile). A run with nothing new
+# takes a couple of seconds. Persistent=true runs a missed sync right after
+# login or resume when the laptop was asleep or off.
 [Unit]
-Description=Daily Proton Mail pull to ~/Mail/proton
+Description=Half-hourly Proton Mail pull to ~/Mail/proton
 
 [Timer]
-OnCalendar=daily
-RandomizedDelaySec=30min
+OnCalendar=*:00/30
+RandomizedDelaySec=2min
 Persistent=true
 
 [Install]
