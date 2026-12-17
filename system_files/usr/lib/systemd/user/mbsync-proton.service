@@ -2,15 +2,14 @@
 # Maildir at ~/Mail/proton with mbsync, so IDrive backs up a copy of the mail
 # that survives data loss at Proton. ~/.mbsyncrc and the Bridge password come
 # from the dotfiles repo (chezmoi), so neither is in this image; without the
-# config this unit is skipped. Triggered daily by mbsync-proton.timer; logs are
-# in the user journal (journalctl --user -u mbsync-proton).
+# config this unit is skipped. Triggered every 30 minutes by
+# mbsync-proton.timer; logs are in the user journal
+# (journalctl --user -u mbsync-proton).
 [Unit]
 Description=Pull Proton Mail into ~/Mail/proton
 ConditionPathExists=%h/.mbsyncrc
-# Bridge may still be starting right after login; retry rather than wait a day,
-# capped so it can't loop forever.
-StartLimitIntervalSec=2h
-StartLimitBurst=3
+# No Restart=: if Bridge isn't up yet (right after login), the next half-hourly
+# run is the retry.
 
 [Service]
 Type=oneshot
@@ -18,5 +17,3 @@ ExecStartPre=/usr/bin/mkdir -p %h/Mail/proton
 ExecStart=/usr/bin/mbsync proton-all-mail
 Nice=10
 IOSchedulingClass=idle
-Restart=on-failure
-RestartSec=10min
