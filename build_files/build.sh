@@ -152,7 +152,8 @@ dnf5 install -y --skip-unavailable \
     google-chrome-stable \
     chezmoi \
     age \
-    tmux
+    tmux \
+    btop
 
 # proton-vpn-gnome-desktop pulls in proton-vpn-daemon, whose %posttrans
 # scriptlet tries to reach a live D-Bus system bus (only after already
