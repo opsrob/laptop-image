@@ -27,3 +27,6 @@ Branch=stable
 
 [Flatpak Preinstall org.remmina.Remmina]
 Branch=stable
+
+[Flatpak Preinstall org.gramps_project.Gramps]
+Branch=stable
