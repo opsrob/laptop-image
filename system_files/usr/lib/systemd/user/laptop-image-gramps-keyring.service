@@ -1,0 +1,10 @@
+# See /usr/libexec/laptop-image-gramps-keyring.sh.
+[Unit]
+Description=Let Gramps save passwords in the keyring
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/laptop-image-gramps-keyring.sh
+
+[Install]
+WantedBy=default.target
