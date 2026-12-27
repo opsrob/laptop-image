@@ -574,6 +574,26 @@ systemctl --global enable cloudfront-logs-pull@opsrob.timer cloudfront-logs-pull
 ### dotfiles; the service is skipped when ~/.mbsyncrc doesn't exist.
 systemctl --global enable mbsync-proton.timer
 
+### Gramps Web Sync keyring support. The Gramps Flatpak lacks the Python
+### "keyring" package, so the addon asks for the password on every sync. Carry
+### the pure-Python wheels here; laptop-image-gramps-keyring.service (a user
+### unit) copies them into the app's home directory and grants it the Secret
+### Service. Pinned by hash: bump the URL and sha256 together from PyPI.
+mkdir -p /usr/share/laptop-image/gramps-keyring
+while read -r sha256 path; do
+    wheel="/tmp/${path##*/}"
+    curl -fsSL --retry 3 --retry-all-errors -o "${wheel}" "https://files.pythonhosted.org/packages/${path}"
+    echo "${sha256}  ${wheel}" | sha256sum --check -
+    python3 -m zipfile -e "${wheel}" /usr/share/laptop-image/gramps-keyring
+done <<'WHEELS'
+be4a0b195f149690c166e850609a477c532ddbfbaed96a404d4e43f8d5e2689f 81/db/e655086b7f3a705df045bf0933bdd9c2f79bb3c97bfef1384598bb79a217/keyring-25.7.0-py3-none-any.whl
+f662826b6bed8cace05e7ff873ce0f9283b5c924470fe664fff1c2f00f581790 7f/66/b15ce62552d84bbfcec9a4873ab79d993a1dd4edb922cbfccae192bd5b5f/jaraco.classes-3.4.0-py3-none-any.whl
+99e3dc0060c5cbe8fcd1cdb36258e2a65ca40f1566b2033b12abb1bb44dd3c30 02/36/ecc85bc96c273dc8a11273ed4782272975e6338d4a3e9228621175edf0e3/jaraco_functools-4.6.0-py3-none-any.whl
+bf8150b79a2d5d91ae48629d8b427a8f7ba0e1097dd6202a9059f29a36379535 f2/58/bc8954bda5fcda97bd7c19be11b85f91973d67a706ed4a3aec33e7de22db/jaraco_context-6.1.2-py3-none-any.whl
+35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0 5d/57/3c4b1c6f2e0cc29ba023802458ea3d2a996f87085559e4a5f2192d549532/more_itertools-11.2.1-py3-none-any.whl
+WHEELS
+systemctl --global enable laptop-image-gramps-keyring.service
+
 ### Plymouth theme
 plymouth-set-default-theme details -R
 
