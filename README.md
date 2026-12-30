@@ -58,7 +58,6 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | Proton Drive CLI | Proton's `version.json`, SHA512 checked |
 | Libation | GitHub release RPM |
 | Ente Photos | GitHub release RPM |
-| Plezy (Plex client, video and music) | GitHub release RPM (unsigned), SHA256 checked |
 | Zoom | zoom.us RPM |
 | tflint | GitHub release zip |
 | goat (Bluesky atproto CLI) | GitHub release, checksum checked |
@@ -66,6 +65,8 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | VueScan | hamrick.com RPM (unsigned, no checksum published) |
 | AWS CLI v2 | AWS installer zip |
 | aws-cdk, dnspython, virtualenv | npm / pip into `/usr` |
+
+**Pinned version:** Plezy (Plex client, video and music) comes from its GitHub release RPM, which is unsigned. `PLEZY_VERSION` and `PLEZY_SHA256` in `build.sh` pin it; bump both together to update.
 
 **Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Plexamp, Calibre, digiKam, darktable, Remmina (remote desktop: VNC incl. macOS Screen Sharing, RDP), Gear Lever (AppImage manager), Gramps (genealogy; keep its series in step with the Gramps Web server at gramps.opsrob.com). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
 
