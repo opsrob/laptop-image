@@ -58,6 +58,7 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | Proton Drive CLI | Proton's `version.json`, SHA512 checked |
 | Libation | GitHub release RPM |
 | Ente Photos | GitHub release RPM |
+| Plezy (Plex client, video and music) | GitHub release RPM (unsigned), SHA256 checked |
 | Zoom | zoom.us RPM |
 | tflint | GitHub release zip |
 | goat (Bluesky atproto CLI) | GitHub release, checksum checked |

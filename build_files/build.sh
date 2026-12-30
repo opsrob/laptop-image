@@ -456,6 +456,24 @@ tar -xzf /tmp/opencode-linux-x64.tar.gz -C /tmp opencode
 install -m 0755 /tmp/opencode /usr/bin/opencode
 rm /tmp/opencode /tmp/opencode-linux-x64.tar.gz
 
+# Plezy (Plex client for video and music): not on Flathub, so install the
+# GitHub release RPM. The RPM is unsigned; check it against the sha256 GitHub
+# records for the asset, which only catches a corrupted download.
+PLEZY=$(gh_latest_release edde746/plezy | python3 -I -c '
+import json, sys
+name = "plezy-linux-x64.rpm"
+for asset in json.load(sys.stdin)["assets"]:
+    if asset["name"] == name and (asset.get("digest") or "").startswith("sha256:"):
+        print(asset["browser_download_url"], asset["digest"].split(":", 1)[1])
+        break
+else:
+    sys.exit("Plezy: no " + name + " with a sha256 digest in the latest release")')
+read -r PLEZY_URL PLEZY_SHA256 <<< "${PLEZY}"
+curl -fsSL --retry 3 --retry-all-errors -o /tmp/plezy.rpm "${PLEZY_URL}"
+echo "${PLEZY_SHA256}  /tmp/plezy.rpm" | sha256sum --check -
+dnf5 install -y --nogpgcheck /tmp/plezy.rpm
+rm /tmp/plezy.rpm
+
 # python3-proton-keyring-linux (pulled in by proton-vpn-gnome-desktop) hard-
 # requires gnome-keyring, but Fedora 45's Secret Service is oo7-daemon.
 # With both installed, gnome-keyring's D-Bus activation file and autostart
