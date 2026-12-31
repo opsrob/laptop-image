@@ -456,6 +456,23 @@ tar -xzf /tmp/opencode-linux-x64.tar.gz -C /tmp opencode
 install -m 0755 /tmp/opencode /usr/bin/opencode
 rm /tmp/opencode /tmp/opencode-linux-x64.tar.gz
 
+# Plezy (Plex client for video and music): not on Flathub, so install the
+# GitHub release RPM. The RPM is unsigned and from a single maintainer, so the
+# version and sha256 are pinned here: a release published or replaced upstream
+# can't reach the image until both are bumped on purpose. noscripts keeps its
+# scriptlets from running as root; what its %post did (make crashpad_handler
+# executable, refresh two caches) is done explicitly below.
+PLEZY_VERSION=2.26.0
+PLEZY_SHA256=e47a397b8ea6fa704e113fda089d55597e71bf3bf1457f3d8f6f8944906162e9
+curl -fsSL --retry 3 --retry-all-errors -o /tmp/plezy.rpm \
+    "https://github.com/edde746/plezy/releases/download/${PLEZY_VERSION}/plezy-linux-x64.rpm"
+echo "${PLEZY_SHA256}  /tmp/plezy.rpm" | sha256sum --check -
+dnf5 install -y --nogpgcheck --setopt=tsflags=noscripts /tmp/plezy.rpm
+chmod +x /opt/plezy/lib/crashpad_handler
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+update-desktop-database /usr/share/applications
+rm /tmp/plezy.rpm
+
 # python3-proton-keyring-linux (pulled in by proton-vpn-gnome-desktop) hard-
 # requires gnome-keyring, but Fedora 45's Secret Service is oo7-daemon.
 # With both installed, gnome-keyring's D-Bus activation file and autostart

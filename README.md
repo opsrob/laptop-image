@@ -66,6 +66,8 @@ The base is `quay.io/fedora/fedora-silverblue:45`, tracked by tag rather than di
 | AWS CLI v2 | AWS installer zip |
 | aws-cdk, dnspython, virtualenv | npm / pip into `/usr` |
 
+**Pinned version:** Plezy (Plex client, video and music) comes from its GitHub release RPM, which is unsigned. `PLEZY_VERSION` and `PLEZY_SHA256` in `build.sh` pin it; bump both together to update.
+
 **Flatpaks** (from Flathub, via [`flatpak-preinstall.service`](system_files/usr/lib/systemd/system/flatpak-preinstall.service) and [`laptop-image.preinstall`](system_files/etc/flatpak/preinstall.d/laptop-image.preinstall)): Zotero, Signal, Vivaldi, Obsidian, Plex, Plexamp, Calibre, digiKam, darktable, Remmina (remote desktop: VNC incl. macOS Screen Sharing, RDP), Gear Lever (AppImage manager), Gramps (genealogy; keep its series in step with the Gramps Web server at gramps.opsrob.com). The preinstall list is re-applied on every boot. Silverblue's Fedora Flatpak remote is disabled, so apps come only from Flathub.
 
 **System configuration** (all under [`system_files/`](system_files/)):
